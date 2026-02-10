@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #5e2b97, #b30000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.45);
+      padding: 45px;
+      border-radius: 22px;
+      max-width: 450px;
+      text-align: center;
+      box-shadow: 0 0 45px rgba(0,0,0,0.5);
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+
+    .photos {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+
+    .photos img {
+      width: 120px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+
+    button {
+      background: #ff4d6d;
+      border: none;
+      padding: 15px 32px;
+      border-radius: 30px;
+      color: white;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #ff1e4d;
+      transform: scale(1.08);
+    }
+
+    .rose {
+      position: absolute;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(120vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎶 Background Music -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Will You Be My Valentine?</h1>
+
+    <p>
+      <strong>Da’Layshia 💜</strong><br><br>
+      You genuinely make my days better just by being you.
+      I love the way you make me smile without even trying,
+      and how everything feels easier when I’m with you.
+      <br><br>
+      I don’t need Valentine’s Day to care about you,
+      but I want this one to be special because it’s with you 🌹
+      So I wanted to ask you the right way…
+    </p>
+
+    <!-- 📸 Your photos -->
+    <div class="photos">
+      <img src="pic1.jpg" alt="Us">
+      <img src="pic2.jpg" alt="Us">
+      <img src="pic3.jpg" alt="Us">
+    </div>
+
+    <button onclick="yesClicked()">Yes 💖</button>
+
+    <div class="signature">
+      — Love, Luis 💜
+    </div>
+  </div>
+
+  <script>
+    function createRose() {
+      const rose = document.createElement("div");
+      rose.classList.add("rose");
+      rose.innerHTML = Math.random() > 0.5 ? "🌹" : "💜";
+      rose.style.left = Math.random() * 100 + "vw";
+      rose.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(rose);
+
+      setTimeout(() => {
+        rose.remove();
+      }, 8000);
+    }
+
+    setInterval(createRose, 300);
+
+    function yesClicked() {
+      alert("YAY 💜🌹 I’m so happy you said yes, Da’Layshia!");
+    }
+  </script>
+
+</body>
+</html>
